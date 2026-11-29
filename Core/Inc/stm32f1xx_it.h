@@ -55,7 +55,10 @@ void SVC_Handler(void);
 void DebugMon_Handler(void);
 void PendSV_Handler(void);
 void SysTick_Handler(void);
+<<<<<<< HEAD
 void TIM2_IRQHandler(void);
+=======
+>>>>>>> e2198366ead24fe5f0bd66c65f05070acb582e86
 /* USER CODE BEGIN EFP */
 
 /* USER CODE END EFP */
