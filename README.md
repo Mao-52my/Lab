@@ -1,0 +1,3 @@
+旋转舵机中将CRC8的文件放Core里了
+USB虚拟串口的中断回调在usbd_cdc_if.c的CDC-Receive_FS的基础上进行补充
+寻找片段中用了string的函数
