@@ -20,10 +20,9 @@
 #include "main.h"
 #include "crc.h"
 #include "dma.h"
-#include "tim.h"
 #include "usart.h"
 #include "gpio.h"
-#include "CRCs.h"
+#include "string.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -48,8 +47,11 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-uint8_t tx_buf[3];
-uint8_t rx_buf[3];
+#define MAX 33
+uint8_t rx_buf1[MAX];
+uint8_t rx_buf2[MAX];
+uint8_t tx_buf[MAX]="\n";
+uint8_t rx_buf[2*MAX];
 volatile uint8_t rx_done = 0;
 /* USER CODE END PV */
 
@@ -69,7 +71,7 @@ void SystemClock_Config(void);
   * @retval int
   */
 int main(void)
-{
+   {
 
   /* USER CODE BEGIN 1 */
 
@@ -94,12 +96,15 @@ int main(void)
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   MX_DMA_Init();
-  MX_USART1_UART_Init();
   MX_CRC_Init();
-  MX_TIM2_Init();
+  MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
- HAL_UART_Receive_DMA(&huart1, rx_buf, sizeof(rx_buf));
-HAL_TIM_PWM_Start (&htim2 ,TIM_CHANNEL_1 );
+	__HAL_UART_ENABLE_IT(&huart1, UART_IT_IDLE);
+HAL_UARTEx_ReceiveToIdle_DMA (&huart1 ,rx_buf ,2*MAX );
+uint8_t num = 0;
+uint8_t cou = 0;
+uint16_t judge=0;
+uint8_t str[MAX];
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -108,20 +113,84 @@ HAL_TIM_PWM_Start (&htim2 ,TIM_CHANNEL_1 );
   {
 		if(rx_done == 1)
 		{
+			//清洗数据
 			rx_done = 0;
-			HAL_UART_Receive_DMA(&huart1, rx_buf, sizeof(rx_buf)); 
-			tx_buf[0] = rx_buf[0];
-		  tx_buf[1] = rx_buf[1];
-		  CRC08_Append (tx_buf ,sizeof (rx_buf ));
-			HAL_UART_Transmit_DMA(&huart1, tx_buf, sizeof(tx_buf)); 
-		if(rx_buf[2] == tx_buf[2])
+			str [0] = '\0';
+			memset (tx_buf ,0,sizeof (tx_buf ));
+			strcpy ((char *)tx_buf ,"\n");
+			memset (rx_buf2 ,0,sizeof (rx_buf1 ));
+			memset (rx_buf1 ,0,sizeof (rx_buf2 ));
+			cou =0;
+			judge =0;
+			//第一行赋值
+			for(int i=0;i<MAX ;i++)
 			{
-		    uint16_t angle =rx_buf[1];
-		    uint16_t ccr =500+(angle*2000/180);
-		    __HAL_TIM_SET_COMPARE(&htim2 ,TIM_CHANNEL_1,ccr);
+				if(rx_buf[i]=='\n' || rx_buf[i] =='\r')
+				{
+					rx_buf1 [i] = '\0';
+					num = i;
+					break;
+				}
+				rx_buf1 [i] =rx_buf [i];
 			}
-		}
-		
+			//第二行赋值
+			for(int i =0;i<MAX *2;i++)
+			{
+				uint8_t sum =num +i+1;
+				if(rx_buf [sum ] == '\n' || rx_buf [sum] =='\r' || rx_buf [sum ] == ' ')
+				{
+					continue ;
+				}
+				if(rx_buf [sum ] =='\0')
+				{
+					rx_buf2 [cou ] ='\0';
+					break ;
+				}
+					rx_buf2 [cou ] =rx_buf [sum ];
+				cou++;
+			}
+			//比较			
+			uint16_t len =strlen ((char*)rx_buf1 );
+			for(int i=len;i>0 ;i--)
+			{
+				uint16_t n = len -i;
+				for(int j=0;j<=n;j++)
+				{
+				  for(int m=0;m<i;m++)
+					 {
+						 str [m] = rx_buf1 [j+m];
+					 }
+					   str [i] = '\0';
+					if(strstr ((char *)rx_buf2 ,(char *)str )!=NULL )
+					{
+						judge =1;
+						break ;
+					}
+				}
+				if(judge == 1)
+				{
+					break ;
+				}
+				if(judge == 0)
+				{
+					memset (str ,0,sizeof (str ));
+				}
+			}
+			//传输
+			uint16_t length =strlen ((char *)str );
+			if(length == 0)
+			{
+				strcpy ((char *)tx_buf ,"\nNONE");
+			HAL_UART_Transmit_DMA(&huart1, tx_buf, 5 ); 
+			}
+			else 
+			{
+				strcat ((char *)tx_buf,(char *)str );
+				HAL_UART_Transmit_DMA(&huart1, tx_buf, length+1 ); 
+			}
+			memset (rx_buf ,0,sizeof (rx_buf ));
+		}	 
+
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -169,13 +238,13 @@ void SystemClock_Config(void)
 }
 
 /* USER CODE BEGIN 4 */
-void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
+void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
 {
-    if (huart->Instance == USART1)
-    {
-        rx_done = 1;
-			HAL_UART_Receive_DMA(&huart1, rx_buf, sizeof(rx_buf)); 
-    }
+	if (huart->Instance == USART1)
+	{
+		rx_done = 1;
+		HAL_UARTEx_ReceiveToIdle_DMA (&huart1 ,rx_buf ,2*MAX );
+	}
 }
 /* USER CODE END 4 */
 
