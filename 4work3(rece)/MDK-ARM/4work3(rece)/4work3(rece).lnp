@@ -1,0 +1,24 @@
+--cpu Cortex-M3
+"4work3(rece)\startup_stm32f103xb.o"
+"4work3(rece)\main.o"
+"4work3(rece)\gpio.o"
+"4work3(rece)\can.o"
+"4work3(rece)\stm32f1xx_it.o"
+"4work3(rece)\stm32f1xx_hal_msp.o"
+"4work3(rece)\stm32f1xx_hal_gpio_ex.o"
+"4work3(rece)\stm32f1xx_hal_can.o"
+"4work3(rece)\stm32f1xx_hal.o"
+"4work3(rece)\stm32f1xx_hal_rcc.o"
+"4work3(rece)\stm32f1xx_hal_rcc_ex.o"
+"4work3(rece)\stm32f1xx_hal_gpio.o"
+"4work3(rece)\stm32f1xx_hal_dma.o"
+"4work3(rece)\stm32f1xx_hal_cortex.o"
+"4work3(rece)\stm32f1xx_hal_pwr.o"
+"4work3(rece)\stm32f1xx_hal_flash.o"
+"4work3(rece)\stm32f1xx_hal_flash_ex.o"
+"4work3(rece)\stm32f1xx_hal_exti.o"
+"4work3(rece)\system_stm32f1xx.o"
+--strict --scatter "4work3(rece)\4work3(rece).sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "4work3(rece).map" -o 4work3(rece)\4work3(rece).axf

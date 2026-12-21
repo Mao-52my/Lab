@@ -1,0 +1,25 @@
+--cpu Cortex-M3
+"4work3(tran)\startup_stm32f103xb.o"
+"4work3(tran)\hps_can.o"
+"4work3(tran)\main.o"
+"4work3(tran)\gpio.o"
+"4work3(tran)\can.o"
+"4work3(tran)\stm32f1xx_it.o"
+"4work3(tran)\stm32f1xx_hal_msp.o"
+"4work3(tran)\stm32f1xx_hal_gpio_ex.o"
+"4work3(tran)\stm32f1xx_hal_can.o"
+"4work3(tran)\stm32f1xx_hal.o"
+"4work3(tran)\stm32f1xx_hal_rcc.o"
+"4work3(tran)\stm32f1xx_hal_rcc_ex.o"
+"4work3(tran)\stm32f1xx_hal_gpio.o"
+"4work3(tran)\stm32f1xx_hal_dma.o"
+"4work3(tran)\stm32f1xx_hal_cortex.o"
+"4work3(tran)\stm32f1xx_hal_pwr.o"
+"4work3(tran)\stm32f1xx_hal_flash.o"
+"4work3(tran)\stm32f1xx_hal_flash_ex.o"
+"4work3(tran)\stm32f1xx_hal_exti.o"
+"4work3(tran)\system_stm32f1xx.o"
+--strict --scatter "4work3(tran)\4work3(tran).sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "4work3(tran).map" -o 4work3(tran)\4work3(tran).axf
