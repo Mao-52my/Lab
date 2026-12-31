@@ -1,0 +1,15 @@
+5work1\event_groups.o: ../Middlewares/Third_Party/FreeRTOS/Source/event_groups.c
+5work1\event_groups.o: D:\keil5\ARM\AMRCC\Bin\..\include\stdlib.h
+5work1\event_groups.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h
+5work1\event_groups.o: D:\keil5\ARM\AMRCC\Bin\..\include\stddef.h
+5work1\event_groups.o: D:\keil5\ARM\AMRCC\Bin\..\include\stdint.h
+5work1\event_groups.o: ../Core/Inc/FreeRTOSConfig.h
+5work1\event_groups.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h
+5work1\event_groups.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h
+5work1\event_groups.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h
+5work1\event_groups.o: ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM3/portmacro.h
+5work1\event_groups.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/mpu_wrappers.h
+5work1\event_groups.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/task.h
+5work1\event_groups.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/list.h
+5work1\event_groups.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/timers.h
+5work1\event_groups.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/event_groups.h
